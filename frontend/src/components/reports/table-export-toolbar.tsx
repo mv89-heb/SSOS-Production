@@ -68,19 +68,34 @@ function createExcelXml(title: string, tables: HTMLTableElement[]) {
       || table.getAttribute("aria-label")
       || `טבלה ${index + 1}`;
     const rows = tableRows(table);
+    const columnCount = Math.max(1, ...rows.map((row) => row.length));
     const rowXml = rows.map((row, rowIndex) => {
+      const style = rowIndex === 0 ? "Header" : (rowIndex % 2 === 0 ? "BodyAlt" : "Body");
       const cells = row.map((value) =>
-        `<Cell${rowIndex === 0 ? ' ss:StyleID="Header"' : ""}><Data ss:Type="String">${xmlEscape(value)}</Data></Cell>`
+        `<Cell ss:StyleID="${style}"><Data ss:Type="String">${xmlEscape(value)}</Data></Cell>`
       ).join("");
-      return `<Row>${cells}</Row>`;
+      return `<Row ss:AutoFitHeight="1">${cells}</Row>`;
     }).join("");
-    return `<Worksheet ss:Name="${xmlEscape(worksheetName(heading, index, usedNames))}"><Table>${rowXml}</Table></Worksheet>`;
+    const columns = Array.from({ length: columnCount }, () => '<Column ss:AutoFitWidth="1" ss:Width="110"/>').join("");
+    return `<Worksheet ss:Name="${xmlEscape(worksheetName(heading, index, usedNames))}">
+      <Table ss:ExpandedColumnCount="${columnCount}" ss:ExpandedRowCount="${Math.max(1, rows.length)}">${columns}${rowXml}</Table>
+      <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+        <PageSetup><Layout x:Orientation="Landscape"/><PageMargins x:Bottom="0.35" x:Left="0.25" x:Right="0.25" x:Top="0.35"/></PageSetup>
+        <FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight><PaperSizeIndex>9</PaperSizeIndex></Print>
+        <Selected/><DoNotDisplayGridlines/><DoNotDisplayHeadings/><Panes><Pane><Number>3</Number><ActiveRow>1</ActiveRow><ActiveCol>0</ActiveCol></Pane></Panes>
+      </WorksheetOptions>
+    </Worksheet>`;
   }).join("");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?mso-application progid="Excel.Sheet"?>
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">
   <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office"><Title>${xmlEscape(title)}</Title></DocumentProperties>
-  <Styles><Style ss:ID="Header"><Font ss:Bold="1"/><Interior ss:Color="#DDE6F7" ss:Pattern="Solid"/></Style></Styles>
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="Aptos" ss:Size="10" ss:Color="#243247"/></Style>
+    <Style ss:ID="Header"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="Aptos" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#243B63" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#172B4D"/></Borders></Style>
+    <Style ss:ID="Body"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D7DFEA"/></Borders></Style>
+    <Style ss:ID="BodyAlt"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Interior ss:Color="#EAF0F8" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D7DFEA"/></Borders></Style>
+  </Styles>
   ${worksheets}
 </Workbook>`;
 }
