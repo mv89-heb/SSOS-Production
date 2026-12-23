@@ -109,34 +109,77 @@ export default function OrdersPrintReportPage() {
     <main dir="rtl" className="print-report mx-auto w-full max-w-7xl space-y-5 p-4 text-slate-900 dark:text-slate-100 sm:p-6">
       <style jsx global>{`
         @media print {
-          @page { size: landscape; margin: 12mm; }
+          @page { size: A4 landscape; margin: 8mm; }
+          html, body {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #fff !important;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+          }
           body * { visibility: hidden !important; }
           .print-report, .print-report * { visibility: visible !important; }
           .print-report {
             direction: rtl !important;
             text-align: right !important;
             position: absolute !important;
-            inset: 0 !important;
+            top: 0 !important;
+            right: 0 !important;
             width: 100% !important;
             max-width: none !important;
+            min-width: 0 !important;
             padding: 0 !important;
             margin: 0 !important;
             color: #111 !important;
             background: #fff !important;
+            font-family: Arial, "Noto Sans Hebrew", sans-serif !important;
+            box-sizing: border-box !important;
           }
           .print-report .print-hidden { display: none !important; }
-          .print-report table { direction: rtl; width: 100%; border-collapse: collapse; }
+          .print-report header { break-after: avoid-page; padding-bottom: 3mm !important; }
+          .print-report h1 { font-size: 16pt !important; line-height: 1.25 !important; }
+          .print-report .overflow-x-auto {
+            overflow: visible !important;
+            width: 100% !important;
+            max-width: 100% !important;
+          }
+          .print-report table {
+            direction: rtl !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            table-layout: fixed !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            page-break-inside: auto !important;
+          }
           .print-report th, .print-report td {
-            border: 1px solid #bbb !important;
-            padding: 5px 6px !important;
+            box-sizing: border-box !important;
+            border: 0.5pt solid #aeb8c4 !important;
+            padding: 2mm 1.4mm !important;
             color: #111 !important;
-            font-size: 9pt !important;
+            font-size: 7.2pt !important;
+            line-height: 1.3 !important;
             direction: rtl !important;
             text-align: right !important;
+            vertical-align: top !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+            word-break: normal !important;
+            hyphens: auto;
           }
-          .print-report thead { display: table-header-group; }
-          .print-report tr { break-inside: avoid; }
+          .print-report th {
+            font-size: 7.5pt !important;
+            font-weight: 700 !important;
+            background: #e9eef5 !important;
+          }
+          .print-report thead { display: table-header-group !important; }
+          .print-report tfoot { display: table-footer-group !important; }
+          .print-report tr { break-inside: auto !important; page-break-inside: auto !important; }
+          .print-report td { break-inside: avoid !important; page-break-inside: avoid !important; }
           .print-report .status-pill { border: 0 !important; background: transparent !important; color: #111 !important; }
+          .print-report a { color: #111 !important; text-decoration: none !important; }
         }
       `}</style>
 
@@ -179,6 +222,18 @@ export default function OrdersPrintReportPage() {
           </div>
           <div className="overflow-x-auto">
             <table dir="rtl" className="w-full min-w-[900px] text-right text-xs">
+              <colgroup>
+                <col style={{ width: "8%" }} />
+                <col style={{ width: "13%" }} />
+                <col style={{ width: "8%" }} />
+                <col style={{ width: "8%" }} />
+                <col style={{ width: "8%" }} />
+                <col style={{ width: "9%" }} />
+                <col style={{ width: "20%" }} />
+                <col style={{ width: "8%" }} />
+                <col style={{ width: "9%" }} />
+                <col style={{ width: "9%" }} />
+              </colgroup>
               <thead>
                 <tr className="bg-slate-100 dark:bg-slate-800">
                   <th className="px-3 py-2">מס׳ הזמנה</th>
