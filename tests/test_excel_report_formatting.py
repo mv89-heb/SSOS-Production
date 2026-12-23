@@ -52,4 +52,4 @@ def test_professional_report_layout_can_keep_long_reports_readable():
 
     assert sheet.page_setup.fitToWidth == 1
     assert sheet.page_setup.fitToHeight == 0
-    assert sheet.print_title_rows == "1:1"
+    assert sheet.print_title_rows == "$1:$1"
