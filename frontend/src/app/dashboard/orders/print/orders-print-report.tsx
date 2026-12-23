@@ -106,13 +106,15 @@ export default function OrdersPrintReportPage() {
   ).length;
 
   return (
-    <main className="print-report mx-auto w-full max-w-7xl space-y-5 p-4 text-slate-900 dark:text-slate-100 sm:p-6">
+    <main dir="rtl" className="print-report mx-auto w-full max-w-7xl space-y-5 p-4 text-slate-900 dark:text-slate-100 sm:p-6">
       <style jsx global>{`
         @media print {
           @page { size: landscape; margin: 12mm; }
           body * { visibility: hidden !important; }
           .print-report, .print-report * { visibility: visible !important; }
           .print-report {
+            direction: rtl !important;
+            text-align: right !important;
             position: absolute !important;
             inset: 0 !important;
             width: 100% !important;
@@ -123,12 +125,14 @@ export default function OrdersPrintReportPage() {
             background: #fff !important;
           }
           .print-report .print-hidden { display: none !important; }
-          .print-report table { width: 100%; border-collapse: collapse; }
+          .print-report table { direction: rtl; width: 100%; border-collapse: collapse; }
           .print-report th, .print-report td {
             border: 1px solid #bbb !important;
             padding: 5px 6px !important;
             color: #111 !important;
             font-size: 9pt !important;
+            direction: rtl !important;
+            text-align: right !important;
           }
           .print-report thead { display: table-header-group; }
           .print-report tr { break-inside: avoid; }

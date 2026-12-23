@@ -56,9 +56,10 @@
   @page { size: landscape; margin: 12mm; }
   html, body { background: #fff !important; color: #111827 !important; overflow: visible !important; }
   aside, nav, [role="navigation"], button, input, select, textarea, [aria-label="ייצוא דוחות"] { display: none !important; }
-  main, main > div, main section, main article { overflow: visible !important; max-width: none !important; box-shadow: none !important; }
-  main table { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; font-size: 9pt !important; }
-  main th, main td { border: 1px solid #cbd5e1 !important; padding: 4px 6px !important; color: #111827 !important; background: #fff !important; }
+  main, main > div, main section, main article { overflow: visible !important; max-width: none !important; box-shadow: none !important; direction: rtl !important; }
+  main table { direction: rtl !important; width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; font-size: 9pt !important; }
+  main thead, main tbody, main tr, main th, main td { direction: rtl !important; }
+  main th, main td { border: 1px solid #cbd5e1 !important; padding: 4px 6px !important; color: #111827 !important; background: #fff !important; text-align: right !important; }
   main tr { break-inside: avoid; } a { color: #111827 !important; text-decoration: none !important; }
 }
 
