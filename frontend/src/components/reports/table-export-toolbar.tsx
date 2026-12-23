@@ -82,7 +82,7 @@ function createExcelXml(title: string, tables: HTMLTableElement[]) {
       <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
         <PageSetup><Layout x:Orientation="Landscape"/><PageMargins x:Bottom="0.35" x:Left="0.25" x:Right="0.25" x:Top="0.35"/></PageSetup>
         <FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight><PaperSizeIndex>9</PaperSizeIndex></Print>
-        <Selected/><DoNotDisplayGridlines/><DoNotDisplayHeadings/><Panes><Pane><Number>3</Number><ActiveRow>1</ActiveRow><ActiveCol>0</ActiveCol></Pane></Panes>
+        <Selected/><DisplayRightToLeft/><DoNotDisplayGridlines/><DoNotDisplayHeadings/><Panes><Pane><Number>3</Number><ActiveRow>1</ActiveRow><ActiveCol>0</ActiveCol></Pane></Panes>
       </WorksheetOptions>
     </Worksheet>`;
   }).join("");
@@ -93,8 +93,8 @@ function createExcelXml(title: string, tables: HTMLTableElement[]) {
   <Styles>
     <Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center"/><Font ss:FontName="Aptos" ss:Size="10" ss:Color="#243247"/></Style>
     <Style ss:ID="Header"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="Aptos" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#243B63" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#172B4D"/></Borders></Style>
-    <Style ss:ID="Body"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D7DFEA"/></Borders></Style>
-    <Style ss:ID="BodyAlt"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Interior ss:Color="#EAF0F8" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D7DFEA"/></Borders></Style>
+    <Style ss:ID="Body"><Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:WrapText="1"/><Interior ss:Color="#FFFFFF" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D7DFEA"/></Borders></Style>
+    <Style ss:ID="BodyAlt"><Alignment ss:Horizontal="Right" ss:Vertical="Center" ss:WrapText="1"/><Interior ss:Color="#EAF0F8" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D7DFEA"/></Borders></Style>
   </Styles>
   ${worksheets}
 </Workbook>`;
@@ -121,8 +121,8 @@ export default function TableExportToolbar() {
   function exportPdf() {
     const tables = visibleTables();
     setMessage(tables.length
-      ? "נפתח חלון ההדפסה. בחר/י ״שמירה כ-PDF״ כדי לשמור את הדוח עם הסינון הנוכחי."
-      : "לא נמצאו טבלאות; ניתן לשמור את הדוח הגלוי כ-PDF דרך חלון ההדפסה.");
+      ? "נפתח חלון ההדפסה. בחר/י ״שמירה כ-PDF״ לשמירת הדוח המלא, כולל הסינון הפעיל ובכיווניות מימין לשמאל."
+      : "לא נמצאו טבלאות; ניתן לשמור את תוכן הדוח הגלוי כ-PDF דרך חלון ההדפסה.");
     window.print();
   }
 
@@ -140,7 +140,7 @@ export default function TableExportToolbar() {
           <FileSpreadsheet size={16} /> Excel (.xls)
         </button>
         <button type="button" onClick={exportPdf} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
-          <FileText size={16} /> PDF / הדפסה
+          <FileText size={16} /> ייצוא PDF
         </button>
       </div>
     </section>
