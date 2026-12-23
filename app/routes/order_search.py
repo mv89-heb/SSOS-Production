@@ -3,6 +3,8 @@ import io
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
+
+from app.services.excel_report_formatting import apply_professional_report_layout
 from datetime import date, datetime, time, timedelta, timezone
 
 from flask import Blueprint, Response, jsonify, request
@@ -211,6 +213,8 @@ def _build_xlsx_export(orders, filters):
     for row in info.iter_rows(min_row=2):
         if isinstance(row[1].value, str):
             row[1].data_type = "s"
+
+    apply_professional_report_layout(workbook, title="דוח הזמנות", column_widths=widths, fit_height=1)
 
     output = io.BytesIO()
     workbook.save(output)
