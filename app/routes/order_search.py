@@ -214,7 +214,7 @@ def _build_xlsx_export(orders, filters):
         if isinstance(row[1].value, str):
             row[1].data_type = "s"
 
-    apply_professional_report_layout(workbook, title="דוח הזמנות", column_widths=widths, fit_height=1)
+    apply_professional_report_layout(workbook, title="דוח הזמנות", column_widths=widths, fit_height=1 if len(orders) <= 40 else 0)
 
     output = io.BytesIO()
     workbook.save(output)
